@@ -3,8 +3,8 @@
   const root=document.documentElement, $=(id)=>document.getElementById(id);
   const read=(k,f)=>{try{return localStorage.getItem(k)||f;}catch{return f;}};
   const write=(k,v)=>{try{localStorage.setItem(k,v);}catch{}};
-  // The 2027 edition keeps its starting year until the calendar reaches it.
-  const syncCopyright=()=>{const year=$('copyright-year');if(year)year.textContent=String(Math.max(2027,new Date().getFullYear()));};
+  // The 2028 edition keeps its starting year until the calendar reaches it.
+  const syncCopyright=()=>{const year=$('copyright-year');if(year)year.textContent=String(Math.max(2026,new Date().getFullYear()));};
   syncCopyright();
   window.addEventListener('focus',syncCopyright);
   document.addEventListener('visibilitychange',syncCopyright);
@@ -34,7 +34,7 @@
     document.querySelector('.skip').textContent=english?'Skip to content':'Saltar al contenido';
     document.querySelectorAll('[data-filter-group]').forEach(el=>el.setAttribute('aria-label',english?'Filters':'Filtros'));
     document.querySelector('.portrait-frame img').alt=english?'Portrait of Salvador Andrade':'Retrato de Salvador Andrade';
-    document.querySelector('meta[name=theme-color]').content=light?'#FAFAFA':'#09090B';
+    document.querySelector('meta[name=theme-color]').content=light?'#EEF3FF':'#0B1020';
   };
   const setLanguage=(next)=>{lang=next;root.lang=lang;for(const entry of textNodes)entry.el.textContent=entry[lang];write('andrade-lang',lang);updateLabels();};
   setLanguage(lang);

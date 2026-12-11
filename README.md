@@ -1,4 +1,4 @@
-# Salvador Andrade — Portfolio 2027
+# Salvador Andrade — Portfolio 2028
 
 Portafolio estático, sin dependencias de JavaScript ni compilación. HTML, CSS y JavaScript nativo. Identidad editorial azul, negro, blanco y neutros. Samsung-Bold para titulares y marca, Arial/sistema para texto corrido. Coloca tu archivo original `Samsung-Bold.ttf` en `assets/fonts/`. El proyecto funciona con una fuente de respaldo si no se instala.
 
@@ -22,14 +22,14 @@ Portafolio estático, sin dependencias de JavaScript ni compilación. HTML, CSS 
 - Cubo Pago se presenta como evaluación, no como integración desplegada. Las ilustraciones CSS de proyectos no son capturas reales.
 - No se incluye el historial `.git` del archivo original. Para actualizar el repositorio, copiar estos archivos, revisar cambios y hacer commit.
 
-## Identidad 2027
+## Identidad 2028
 - Fondo `#09090B`, secundario `#101014`, superficie `#18181B`, bordes `#27272A`, texto `#FAFAFA`, neutro `#A1A1AA`, primario `#2563EB`, interacción `#60A5FA`.
 - Se conservan la estructura, filtros, traducciones, menú responsive y CV. Los años de experiencia y certificaciones permanecen sin cambios.
 - Los módulos JS y CSS antiguos no enlazados desde index.html se conservan como referencia y no se cargan.
 
-## Actualización final 2027
+## Actualización 2028
 - Nueva frase profesional y sección de Vibe Coding con agentes de programación; filtro IA y agentes, traducciones ES/EN.
 - Footer responsive con enlaces de contacto, navegación, información legal desplegable y derechos de autor.
-- Copyright dinámico: año mínimo 2027 y actualización automática al año local cuando sea posterior. Sin JavaScript, se muestra 2027.
+- Copyright dinámico: año mínimo 2028 y actualización automática al año local cuando sea posterior. Sin JavaScript, se muestra 2028.
 - Los textos legales son informativos y se basan en esta versión estática; revisar antes de publicar si se añaden analítica, cookies, formularios u otros servicios.
 - Los nombres de agentes se incluyen como herramientas seleccionadas, sin atribuir certificaciones ni niveles de dominio.
