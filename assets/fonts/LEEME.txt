@@ -1,0 +1,1 @@
+Coloca aquí tu archivo original Samsung-Bold.ttf. La fuente se configura en assets/css/style.css. Si no está instalada, se usa Arial o la fuente del sistema.

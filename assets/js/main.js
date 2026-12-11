@@ -3,6 +3,16 @@
   const root=document.documentElement, $=(id)=>document.getElementById(id);
   const read=(k,f)=>{try{return localStorage.getItem(k)||f;}catch{return f;}};
   const write=(k,v)=>{try{localStorage.setItem(k,v);}catch{}};
+  // The 2027 edition keeps its starting year until the calendar reaches it.
+  const syncCopyright=()=>{const year=$('copyright-year');if(year)year.textContent=String(Math.max(2027,new Date().getFullYear()));};
+  syncCopyright();
+  window.addEventListener('focus',syncCopyright);
+  document.addEventListener('visibilitychange',syncCopyright);
+  window.setInterval(syncCopyright,60000);
+  const openLegal=(hash)=>{if(!/^#legal-(terms|privacy|rights)$/.test(hash))return;const el=$(hash.slice(1));if(el)el.open=true;};
+  document.querySelectorAll('[data-legal-link]').forEach(link=>link.addEventListener('click',()=>openLegal(link.hash)));
+  window.addEventListener('hashchange',()=>openLegal(window.location.hash));
+  openLegal(window.location.hash);
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const loader=$('loader');
   const finish=()=>loader?.classList.add('done');
@@ -20,10 +30,11 @@
     const open=$('menu').getAttribute('aria-expanded')==='true';
     $('menu').setAttribute('aria-label',english?(open?'Close menu':'Open menu'):(open?'Cerrar menú':'Abrir menú'));
     $('nav').setAttribute('aria-label',english?'Main navigation':'Navegación principal');
+    document.querySelector('.footer-legal')?.setAttribute('aria-label',english?'Legal information':'Información legal');
     document.querySelector('.skip').textContent=english?'Skip to content':'Saltar al contenido';
     document.querySelectorAll('[data-filter-group]').forEach(el=>el.setAttribute('aria-label',english?'Filters':'Filtros'));
     document.querySelector('.portrait-frame img').alt=english?'Portrait of Salvador Andrade':'Retrato de Salvador Andrade';
-    document.querySelector('meta[name=theme-color]').content=light?'#f8f9f6':'#0d1110';
+    document.querySelector('meta[name=theme-color]').content=light?'#FAFAFA':'#09090B';
   };
   const setLanguage=(next)=>{lang=next;root.lang=lang;for(const entry of textNodes)entry.el.textContent=entry[lang];write('andrade-lang',lang);updateLabels();};
   setLanguage(lang);
