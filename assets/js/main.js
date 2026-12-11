@@ -3,8 +3,8 @@
   const root=document.documentElement, $=(id)=>document.getElementById(id);
   const read=(k,f)=>{try{return localStorage.getItem(k)||f;}catch{return f;}};
   const write=(k,v)=>{try{localStorage.setItem(k,v);}catch{}};
-  // The 2028 edition keeps its starting year until the calendar reaches it.
-  const syncCopyright=()=>{const year=$('copyright-year');if(year)year.textContent=String(Math.max(2026,new Date().getFullYear()));};
+  // The 2027 edition keeps its starting year until the calendar reaches it.
+  const syncCopyright=()=>{const year=$('copyright-year');if(year)year.textContent=String(Math.max(2027,new Date().getFullYear()));};
   syncCopyright();
   window.addEventListener('focus',syncCopyright);
   document.addEventListener('visibilitychange',syncCopyright);
@@ -34,9 +34,9 @@
     document.querySelector('.skip').textContent=english?'Skip to content':'Saltar al contenido';
     document.querySelectorAll('[data-filter-group]').forEach(el=>el.setAttribute('aria-label',english?'Filters':'Filtros'));
     document.querySelector('.portrait-frame img').alt=english?'Portrait of Salvador Andrade':'Retrato de Salvador Andrade';
-    document.querySelector('meta[name=theme-color]').content=light?'#EEF3FF':'#0B1020';
+    document.querySelector('meta[name=theme-color]').content=light?'#FAFAFA':'#09090B';
   };
-  const setLanguage=(next)=>{lang=next;root.lang=lang;for(const entry of textNodes)entry.el.textContent=entry[lang];write('andrade-lang',lang);updateLabels();};
+  const setLanguage=(next)=>{lang=next;root.lang=lang;for(const entry of textNodes)entry.el.textContent=entry[lang];write('andrade-lang',lang);updateLabels();document.dispatchEvent(new CustomEvent('portfolio:language'));};
   setLanguage(lang);
   $('lang').addEventListener('click',()=>setLanguage(lang==='es'?'en':'es'));
   $('theme').addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';write('andrade-theme',root.dataset.theme);updateLabels();});
@@ -46,8 +46,8 @@
   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus();}});
   document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menu.contains(e.target))setMenu(false);});
-  const mq=window.matchMedia('(min-width: 821px)');mq.addEventListener?.('change',e=>{if(e.matches)setMenu(false);});
-  const reveals=[...document.querySelectorAll('.reveal')];
+  const mq=window.matchMedia('(min-width: 1001px)');mq.addEventListener?.('change',e=>{if(e.matches)setMenu(false);});
+  const reveals=[...document.querySelectorAll('.reveal:not(.carousel-track > article)')];
   let observer;
   if(!reduced&&'IntersectionObserver' in window){
     observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.remove('pending');e.target.classList.add('visible');observer.unobserve(e.target);}}},{threshold:.08});
@@ -60,6 +60,7 @@
       const value=button.dataset.filter;
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
       [...target.children].forEach(card=>{const show=value==='all'||card.dataset.category===value;card.hidden=!show;if(show){observer?.unobserve(card);card.classList.remove('pending');card.classList.add('visible');}});
+      target.dispatchEvent(new CustomEvent('portfolio:filter'));
     }));
   });
   const sections=[...document.querySelectorAll('main section[id]')];
